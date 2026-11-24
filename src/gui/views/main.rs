@@ -1,5 +1,5 @@
-use gpui::*;
-use gpui_component::{button::*, *};
+use gpui_kit::*;
+use gpui_kit::component::{button::*, *};
 
 use super::{Navigation, SettingsView};
 

@@ -1,6 +1,5 @@
-use gpui::*;
-use gpui_component::*;
-use gpui_platform::application;
+use gpui_kit::*;
+use gpui_kit::component::*;
 
 mod assets;
 mod views;
@@ -9,7 +8,7 @@ pub fn launch() {
     let app = application().with_assets(assets::Assets);
 
     app.run(move |cx| {
-        gpui_component::init(cx);
+        gpui_kit::init(cx);
 
         cx.spawn(async move |cx| {
             cx.update(views::Navigation::init);

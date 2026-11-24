@@ -6,24 +6,20 @@ homepage = "https://surrealhorizon.com/nyvo"
 
 [workspace]
 resolver = "3"
-members = ["libs/fakefs","libs/nyvo-core", "libs/nyvo-format"]
+members = ["libs/fakefs", "libs/nyvo-core", "libs/nyvo-format"]
 
 [features]
-gui = ["dep:gpui", "dep:gpui_platform", "dep:gpui-component"]
+gui = ["dep:gpui-kit"]
 
 [dependencies]
-gpui = { git = "https://github.com/zed-industries/zed", optional = true }
-gpui_platform = { git = "https://github.com/zed-industries/zed", features = [
-  "font-kit",
+gpui-kit = { version = "0.11.0", default-features = false, features = [
+  "component",
   "x11",
-  "wayland",
-  "runtime_shaders",
 ], optional = true }
-gpui-component = { git = "https://github.com/longbridge/gpui-component", optional = true }
-rust-embed = "8.11.0"
-anyhow = "1.0.102"
-open = "5.3.4"
-clap = { version = "4.6.1", features = ["derive"] }
+rust-embed = "8.14.0"
+anyhow = "1.0.105"
+open = "5.4.5"
+clap = { version = "4.6.9", features = ["derive"] }
 
 [profile.release]
 lto = true
