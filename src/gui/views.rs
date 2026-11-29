@@ -1,6 +1,8 @@
+use std::any::TypeId;
+
 use gpui_kit::*;
 
-use super::sidebar::Sidebar;
+use super::sidebar::{self, Sidebar};
 
 mod main;
 mod settings;
@@ -18,7 +20,7 @@ impl Interface {
             .detach();
 
         Self {
-            sidebar: cx.new(|_| Sidebar),
+            sidebar: cx.new(Sidebar::new),
         }
     }
 }
@@ -26,9 +28,12 @@ impl Interface {
 impl Render for Interface {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         div()
+            .relative()
             .flex()
             .size_full()
-            .child(self.sidebar.clone())
+            // The sidebar itself comes last, so it paints above the active view
+            // when it expands.
+            .child(sidebar::placeholder())
             .child(
                 div()
                     .flex_1()
@@ -36,6 +41,7 @@ impl Render for Interface {
                     .h_full()
                     .child(cx.global::<Navigation>().current.clone()),
             )
+            .child(self.sidebar.clone())
     }
 }
 
@@ -49,6 +55,11 @@ impl Navigation {
     pub fn init(cx: &mut App) {
         let current = cx.new(|_| MainView).into();
         cx.set_global(Navigation { current });
+    }
+
+    /// Whether the active view is a `V`.
+    pub fn is_current<V: 'static>(cx: &App) -> bool {
+        cx.global::<Navigation>().current.entity_type() == TypeId::of::<V>()
     }
 
     pub fn navigate<T: Render>(cx: &mut App, view: T) {
