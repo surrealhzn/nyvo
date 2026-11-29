@@ -1,11 +1,11 @@
-use gpui_kit::*;
 use gpui_kit::component::{button::*, *};
+use gpui_kit::*;
 
 use super::{Navigation, SettingsView};
 
 pub struct MainView;
 impl Render for MainView {
-    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, _: &mut Window, ctx: &mut Context<Self>) -> impl IntoElement {
         div()
             .v_flex()
             .gap_16()

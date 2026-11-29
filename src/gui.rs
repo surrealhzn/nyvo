@@ -1,7 +1,9 @@
-use gpui_kit::*;
 use gpui_kit::component::*;
+use gpui_kit::*;
 
 mod assets;
+pub(crate) mod colors;
+mod sidebar;
 mod views;
 
 pub fn launch() {
